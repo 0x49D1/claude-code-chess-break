@@ -47,6 +47,13 @@ Pick one with `/chess-break source …` or in `/config`. When Lichess or Chess.c
 - **Rated or casual:** `c` in the pane (beside sign out) switches puzzles to casual and back. A casual result is still sent, so the puzzle isn't offered again, but the rating doesn't move. The choice is the **Rated puzzles** option in `/config`.
 - `/chess-break logout` signs out and revokes the token on Lichess. Reviews and puzzles from Chess.com or the offline set stay local.
 
+## Chess.com account (optional)
+
+- `/chess-break chesscom <name>` connects your public Chess.com username. Chess.com checks the name first. No password or token is asked for: Chess.com's public API is read-only.
+- The sidebar then shows your current rapid, blitz, bullet and daily ratings, the ones Chess.com has, and your best tactics rating. They are read when the pane opens and every 5 minutes.
+- One account at a time: connecting Chess.com while signed in to Lichess is refused, and a Lichess sign-in disconnects Chess.com.
+- `/chess-break chesscom off` forgets the name. Chess.com puzzles work either way.
+
 ## Games
 
 Games on Lichess, through its Board API. They need the sign-in, and `curl` (already on macOS, Windows 10 and later, and most Linux desktops) for the game's live stream. Puzzles don't need `curl`.
@@ -126,6 +133,7 @@ Then, as a second command:
 | `/chess-break themes` | list the themes |
 | `/chess-break opening [<name>\|next]` | list the openings, drill one (`italian`, `najdorf`, `caro-kann`…), or the next of your set |
 | `/chess-break source lichess` / `chesscom` / `offline` | where puzzles come from |
+| `/chess-break chesscom <name>` / `off` | connect or forget a Chess.com username |
 | `/chess-break stats` | progress per theme |
 | `/chess-break week` | last week's card again |
 | `/chess-break storm` | a Puzzle Storm run |
@@ -178,7 +186,7 @@ What comes next is in [`ROADMAP.md`](ROADMAP.md). A new version bumps `.claude-p
 | --- | --- |
 | `hooks/chess/` | a thin layer over chess.js: reading typed moves, completions |
 | `hooks/lichess/` | Lichess addresses and answers, sign-in (PKCE, the redirect listener), the Board API's game events, the puzzle dashboard, a game's computer analysis |
-| `hooks/chesscom/` | Chess.com's daily puzzle answers |
+| `hooks/chesscom/` | Chess.com's daily puzzle answers and a player's ratings |
 | `hooks/offline/` | the shipped puzzle set (generated, CC0) |
 | `hooks/training/` | an attempt at a puzzle, a game's moves and clocks, the review queue, progress, the history by day, the daily goal, solve times, themes, the changelog (no `$`, all tested directly) |
 | `hooks/i18n/` | every text, one file per language, typed by `Messages` |

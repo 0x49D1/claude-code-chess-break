@@ -251,9 +251,22 @@ export type View = {
   openingSet: string[]
   /** The About screen is open. */
   isAboutShown?: boolean
+  /** The Chess.com username connected, and what was last read for it. */
+  chesscom?: { user: string; ratings?: Ratings; note?: ChesscomNote }
+  /** Said once after a Lichess sign-in disconnected Chess.com. */
+  chesscomNote?: 'disconnected'
   /** A Puzzle Storm run, while its screen is open. */
   storm?: Storm
 }
+
+/** A Chess.com player's current ratings, each only when Chess.com has one; tactics only as the best. */
+export type Ratings = { rapid?: number; blitz?: number; bullet?: number; daily?: number; tacticsBest?: number }
+
+/** What connecting a Chess.com name came to. */
+export type ChesscomConnect = 'connected' | 'unknown' | 'unreachable' | 'lichessSignedIn'
+
+/** What went wrong with Chess.com, said in its section: unreachable, rate limited, or disconnected by a Lichess sign-in. */
+export type ChesscomNote = 'unreachable' | 'limited' | 'disconnected'
 
 /** A finished Puzzle Storm run, as kept. */
 export type StormRun = { at: number; solved: number; missed: number; combo: number }

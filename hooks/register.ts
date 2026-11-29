@@ -2,6 +2,7 @@ import { atom, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
 import { restoreAccount } from './app/account'
+import { restoreChesscom } from './app/chesscom'
 import { openForTurn, refreshDue } from './app/actions'
 import { stepBack } from './app/back'
 import { startRefresh } from './app/games'
@@ -47,6 +48,7 @@ export const register: Register = (on, options) => {
     await update($, view, v => ({ ...v, locale, progress, daily, history, times, stormRuns, stormBest, openingSet, drillResults, theme, source, isRated: settings.ratedPuzzles }))
     await refreshDue($)
     await restoreAccount($)
+    await restoreChesscom($)
     // The account's games come back, a live one on the pane; the session does not wait for them.
     void startRefresh($).catch(() => undefined)
     return next(e)

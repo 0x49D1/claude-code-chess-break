@@ -1,4 +1,4 @@
-import type { ExplainFailure, Feedback, GameNote, Judgment, Source } from '../../types'
+import type { ChesscomConnect, ChesscomNote, ExplainFailure, Feedback, GameNote, Judgment, Ratings, Source } from '../../types'
 import type { EndgameKey } from '../training/endgames'
 import type { Ending } from '../training/game'
 
@@ -45,6 +45,10 @@ export type Messages = {
     /** Before the first move: the run's time and what a miss costs. */
     stormHead: (time: string, penalty: number) => string
     stormSolved: string
+    /** The ratings Chess.com has, on one line. */
+    chesscomRatings: (r: Ratings) => string
+    chesscomNote: (note: ChesscomNote) => string
+    chesscomDisconnected: string
     /** The best run, this week's best when there is one, and the last runs' solves. */
     stormRuns: (best: number, week: number | undefined, last: string) => string
     /** Solves in a row so far. */
@@ -161,6 +165,10 @@ export type Messages = {
     weekBehind: string
     stormBehind: string
     stormStarted: string
+    /** What connecting a Chess.com name came to. */
+    chesscom: (result: ChesscomConnect, name: string) => string
+    chesscomIs: (name: string) => string
+    chesscomOff: string
     stormScore: (solved: number, missed: number) => string
     langSet: (lang: string) => string
     sourceSet: (name: string) => string

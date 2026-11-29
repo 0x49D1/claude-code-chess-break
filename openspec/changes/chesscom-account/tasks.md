@@ -1,5 +1,7 @@
 # Tasks
 
+Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. The daily games, the game view and the prompt-line count are left, below.
+
 ## 1. Pure core
 
 - [ ] 1.1 Add the `Ratings`, `DailyGame` and `ChesscomNote` types and the `chesscom`/`chesscomNote` view fields to `types/index.d.ts`. Verify: `npx -p typescript tsc --noEmit -p .` is clean
@@ -43,7 +45,7 @@
   - back shows the same puzzle with its moves;
   - a later read that drops the game goes back by itself.
 - [ ] 3.2 Add the Chess.com count to `hintTail` (design.md, decision 7). Verify: a test of `hintTail` gives the puzzle line plus the count with two games awaiting, and the unchanged Lichess game line when a game is on
-- [ ] 3.3 Add `chesscom <name>` and `chesscom off` to `hooks/commands.ts`, and to `usage`. Verify: command tests for the connected, unknown, unreachable, Lichess-signed-in and off answers
+- [x] 3.3 Add `chesscom <name>` and `chesscom off` to `hooks/commands.ts`, and to `usage`. Verify: command tests for the connected, unknown, unreachable, Lichess-signed-in and off answers
 - [ ] 3.4 Add every new text to `en`, `fr`, `ru` and `ka`. Verify: tsc is clean, and the languages test passes
 
 ## 4. Isolation and docs

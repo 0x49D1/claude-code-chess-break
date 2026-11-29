@@ -17,6 +17,9 @@ What each version added. The pane shows the latest ones under ℹ About.
 
 
 
+## 0.24.0 (2026-11-29)
+
+- ♟ Connect a Chess.com username with `/chess-break chesscom <name>`. The sidebar shows its ratings, refreshed every 5 minutes. One account at a time: a Lichess sign-in disconnects it. `/chess-break chesscom off` forgets it.
 ## 0.23.0 (2026-11-28)
 
 - 🏆 Three endgame drills to hold a draw as Black (🛡): the Philidor rook ending, king against king and pawn, and a rook pawn on the seventh against a queen. A draw counts as held. Each position was checked against Lichess's tablebase.

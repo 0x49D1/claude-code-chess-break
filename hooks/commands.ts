@@ -8,6 +8,7 @@ import { abort, draw, gameMove, resign, showGame, startGame, takeback } from './
 import { refreshGames } from './app/games'
 import { drillSet, startOpening } from './app/openings'
 import { refreshDashboard } from './app/progress'
+import { connectChesscom, forgetChesscom } from './app/chesscom'
 import { openStorm, stormMove } from './app/storm'
 import { offerSummary } from './app/summary'
 import { INITIAL_VIEW, SOURCES, asSource, messagesOf, resolveLocale, storedHistory, storedProgress, storedReview, storedTimes } from './app/state'
@@ -141,6 +142,17 @@ export const registerCommands = (on: Parameters<Register>[0]) => {
         if (isHeld(await read($, view))) return { text: t.command.stormBehind }
         await openStorm($)
         return { text: t.command.stormStarted }
+      case 'chesscom': {
+        if (arg?.toLowerCase() === 'off') {
+          await forgetChesscom($)
+          return { text: t.command.chesscomOff }
+        }
+        if (!arg) {
+          const { chesscom } = await read($, view)
+          return { text: chesscom ? t.command.chesscomIs(chesscom.user) : `/${COMMAND} chesscom <name>|off` }
+        }
+        return { text: t.command.chesscom(await connectChesscom($, arg), arg) }
+      }
       case 'week': {
         if (!(await offerSummary($, true))) return { text: t.command.weekNone }
         await openPane($, true)
