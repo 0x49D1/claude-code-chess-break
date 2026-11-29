@@ -6,6 +6,7 @@ import { nextPuzzleUrl, readAnswer } from '../lichess/client'
 import { offlinePuzzle } from '../offline'
 import { sendResult, storedToken } from './account'
 import { leaveGame, showGame } from './game'
+import { refreshChesscom } from './chesscom'
 import { refreshGames } from './games'
 import { explainFailure, explainRequest } from '../training/explain'
 import { awaitsReply, isClean, reply, start } from '../training/attempt'
@@ -191,6 +192,7 @@ export async function openPane($: $, focus = false) {
   await $.ui.open({ id: PANE, title: TITLE, rows: PANE_ROWS, closeOnEscape: true, ...(focus ? { focus: true as const } : {}) })
   // The list read as the pane opens: a live game on comes to the pane.
   await refreshGames($)
+  void refreshChesscom($).catch(() => undefined)
   const v = await read($, view)
   // A game or a seek holds the pane: puzzles wait behind it.
   if (v.game || v.seeking) return

@@ -29,6 +29,7 @@ import { board, glyphOf } from './board'
 import { gamePane } from './game'
 import { aboutPane } from './about'
 import { endgamesPane } from './endgames'
+import { chesscomSection } from './chesscom'
 import { stormPane } from './storm'
 import { summaryPane } from './summary'
 import { openingsPane } from './openings'
@@ -82,6 +83,7 @@ function sidebar($: $, els: Elements[keyof Elements], v: View, t: Messages, now:
       ) : (
         <Button key="login" plain hotkey="l" onPress={() => void signIn($)}>{`🔑 ${t.pane.signIn}`}</Button>
       )}
+      {chesscomSection(els, v, t)}
       <Text bold>{`⚔ ${t.game.newGame}`}</Text>
       <Box flexDirection="row" gap={1}>
         <Button key="play-stockfish" plain onPress={() => void openSetup($, 'ai')}>{'🤖 Stockfish'}</Button>
