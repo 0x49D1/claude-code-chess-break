@@ -83,7 +83,7 @@ function sidebar($: $, els: Elements[keyof Elements], v: View, t: Messages, now:
       ) : (
         <Button key="login" plain hotkey="l" onPress={() => void signIn($)}>{`🔑 ${t.pane.signIn}`}</Button>
       )}
-      {chesscomSection(els, v, t)}
+      {chesscomSection(els, v, t, now)}
       <Text bold>{`⚔ ${t.game.newGame}`}</Text>
       <Box flexDirection="row" gap={1}>
         <Button key="play-stockfish" plain onPress={() => void openSetup($, 'ai')}>{'🤖 Stockfish'}</Button>

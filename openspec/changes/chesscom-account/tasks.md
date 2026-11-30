@@ -1,11 +1,11 @@
 # Tasks
 
-Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. The daily games, the game view and the prompt-line count are left, below.
+Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. Slice 2 (0.25.0): the daily games read after the stats (`gamesUrl`, `readDailyGames`, `sortGames`, `formatDeadline`) and listed in the section, up to 4 and `+N`; chess960 games are left out. The game view and the prompt-line count are left, below.
 
 ## 1. Pure core
 
-- [ ] 1.1 Add the `Ratings`, `DailyGame` and `ChesscomNote` types and the `chesscom`/`chesscomNote` view fields to `types/index.d.ts`. Verify: `npx -p typescript tsc --noEmit -p .` is clean
-- [ ] 1.2 Write `hooks/chesscom/player.ts`: `playerUrl`, `statsUrl`, `gamesUrl`, `readRatings`, `readDailyGames`, `sortGames` and `formatDeadline` (design.md, decision 1). Verify: `tests/chesscom.test.ts` covers:
+- [x] 1.1 Add the `Ratings`, `DailyGame` and `ChesscomNote` types and the `chesscom`/`chesscomNote` view fields to `types/index.d.ts`. Verify: `npx -p typescript tsc --noEmit -p .` is clean
+- [x] 1.2 Write `hooks/chesscom/player.ts`: `playerUrl`, `statsUrl`, `gamesUrl`, `readRatings`, `readDailyGames`, `sortGames` and `formatDeadline` (design.md, decision 1). Verify: `tests/chesscom.test.ts` covers:
   - ratings with some kinds missing, and tactics `highest` only;
   - the player found as black with the name in another case, and the opponent named;
   - `isMyTurn` from `turn`;
