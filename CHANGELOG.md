@@ -17,6 +17,9 @@ What each version added. The pane shows the latest ones under ℹ About.
 
 
 
+## 0.25.0 (2026-11-30)
+
+- ♟ Your Chess.com daily games in the sidebar, under its ratings: your move first (👉), with the time left to move, then the ones waiting on your opponent (⏳).
 ## 0.24.0 (2026-11-29)
 
 - ♟ Connect a Chess.com username with `/chess-break chesscom <name>`. The sidebar shows its ratings, refreshed every 5 minutes. One account at a time: a Lichess sign-in disconnects it. `/chess-break chesscom off` forgets it.

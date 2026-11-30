@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 
-import { playerUrl, readRatings, statsUrl } from '../hooks/chesscom/player'
+import { formatDeadline, gamesUrl, playerUrl, readDailyGames, readRatings, sortGames, statsUrl } from '../hooks/chesscom/player'
 import { PANE, command, lichess, signedIn } from './fixtures/fake'
 
 /** Chess.com's stats as it answers them: some kinds left out, tactics with its highest only. */
@@ -18,10 +18,34 @@ test('the addresses, with the name lowercased; the ratings Chess.com has, tactic
   expect(readRatings('{"chess_daily":{"last":{"rating":"x"}}}')).toEqual({})
 })
 
+/** Two daily games of Anna's as Chess.com lists them: hers to move as black, and one waiting on her opponent. */
+const GAMES = JSON.stringify({
+  games: [
+    { url: 'https://www.chess.com/game/daily/2', fen: '8/8/8/4k3/8/8/8/4K3 w - - 0 1', turn: 'white', move_by: 0, rules: 'chess', white: 'https://api.chess.com/pub/player/anna', black: 'https://api.chess.com/pub/player/Bob' },
+    { url: 'https://www.chess.com/game/daily/1', fen: '8/8/8/4k3/8/8/8/4K3 b - - 0 1', turn: 'black', move_by: 3 * 86_400 + 7_200, rules: 'chess', white: 'https://api.chess.com/pub/player/carl', black: 'https://api.chess.com/pub/player/Anna' },
+    { url: 'https://www.chess.com/game/daily/3', fen: '8/8/8/4k3/8/8/8/4K3 w - - 0 1', turn: 'white', move_by: 100, rules: 'chess960', white: 'https://api.chess.com/pub/player/anna', black: 'https://api.chess.com/pub/player/dan' },
+    { url: 'https://www.chess.com/game/daily/4', fen: '8/8/8/4k3/8/8/8/4K3 w - - 0 1', turn: 'white', move_by: 100, white: 'https://api.chess.com/pub/player/eve', black: 'https://api.chess.com/pub/player/fay' },
+  ],
+})
+
+test('daily games: the side by name in any case, whose move, the deadline; others left out; the person\'s move first', () => {
+  expect(gamesUrl('Anna')).toBe('https://api.chess.com/pub/player/anna/games')
+  const games = readDailyGames(GAMES, 'anna')
+  expect(games).toEqual([
+    { url: 'https://www.chess.com/game/daily/2', fen: '8/8/8/4k3/8/8/8/4K3 w - - 0 1', side: 'w', opponent: 'Bob', isMyTurn: true },
+    { url: 'https://www.chess.com/game/daily/1', fen: '8/8/8/4k3/8/8/8/4K3 b - - 0 1', side: 'b', opponent: 'carl', isMyTurn: true, moveBy: (3 * 86_400 + 7_200) * 1000 },
+  ])
+  expect(sortGames(games).map(g => g.opponent)).toEqual(['carl', 'Bob'])
+  expect(sortGames([{ ...games[1]!, isMyTurn: false }, games[0]!]).map(g => g.opponent)).toEqual(['Bob', 'carl'])
+  expect(readDailyGames('{}', 'anna')).toEqual([])
+  expect([2.5 * 86_400_000, 7 * 3_600_000 + 600_000, 40 * 60_000, -5].map(formatDeadline)).toEqual(['2d 12h', '7h 10m', '40m', '0m'])
+})
+
 /** Chess.com's answers, by address end, for the fake's table: the name's profile and stats. */
 const known = (name: string) => ({
   [`/player/${name}`]: { status: 200, text: '{}' },
   [`/player/${name}/stats`]: { status: 200, text: STATS },
+  [`/player/${name}/games`]: { status: 200, text: GAMES },
 })
 
 /** The calls the fake kept that went to Chess.com's player pages. */
@@ -43,6 +67,9 @@ test('a known name is kept, its ratings shown; off forgets it', async ($, on) =>
   expect(store.chesscomUser).toBe('anna')
   await $.command.run(command(''))
   expect(await ui.find({ text: '♟ Chess.com anna · rapid 1500 · blitz 1400 · tactics best 1800' })).toBeDefined()
+  // The clock is at 0: carl's game is due in 3 days and 2 hours; Bob's, on vacation, has no deadline.
+  const lines = (await ui.findAll({ type: 'Text' })).map(e => e.text).filter(text => text.startsWith('👉') || text.startsWith('⏳'))
+  expect(lines).toEqual(['👉 carl · 3d 2h', '👉 Bob'])
   expect((await $.command.run(command('chesscom'))).text).toBe('Chess.com is connected as anna. /chess-break chesscom off forgets it.')
   expect((await $.command.run(command('chesscom off'))).text).toBe('Chess.com is disconnected. Chess.com puzzles still work.')
   expect(store.chesscomUser).toBeUndefined()

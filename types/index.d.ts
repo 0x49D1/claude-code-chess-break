@@ -252,7 +252,7 @@ export type View = {
   /** The About screen is open. */
   isAboutShown?: boolean
   /** The Chess.com username connected, and what was last read for it. */
-  chesscom?: { user: string; ratings?: Ratings; note?: ChesscomNote }
+  chesscom?: { user: string; ratings?: Ratings; games?: DailyGame[]; note?: ChesscomNote }
   /** Said once after a Lichess sign-in disconnected Chess.com. */
   chesscomNote?: 'disconnected'
   /** A Puzzle Storm run, while its screen is open. */
@@ -261,6 +261,9 @@ export type View = {
 
 /** A Chess.com player's current ratings, each only when Chess.com has one; tactics only as the best. */
 export type Ratings = { rapid?: number; blitz?: number; bullet?: number; daily?: number; tacticsBest?: number }
+
+/** A Chess.com daily game under way: its position, the person's side, whose move, and the time to move by (ms since 1970), when it has one. */
+export type DailyGame = { url: string; fen: string; side: 'w' | 'b'; opponent: string; isMyTurn: boolean; moveBy?: number }
 
 /** What connecting a Chess.com name came to. */
 export type ChesscomConnect = 'connected' | 'unknown' | 'unreachable' | 'lichessSignedIn'

@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 
 import type { ChesscomConnect } from '../../types'
 import { USER_AGENT } from '../chesscom/client'
-import { playerUrl, readRatings, statsUrl } from '../chesscom/player'
+import { gamesUrl, playerUrl, readDailyGames, readRatings, sortGames, statsUrl } from '../chesscom/player'
 import { INITIAL_VIEW } from './state'
 import type { $ } from './state'
 
@@ -58,7 +58,7 @@ function pollChesscom($: $) {
 }
 
 /**
- * Reads the ratings again, one request at a time. A Lichess account signed in since disconnects
+ * Reads the ratings and the daily games again, one request at a time. A Lichess account signed in since disconnects
  * Chess.com, said once. A failure keeps the last ratings and says why in the section only.
  */
 export function refreshChesscom($: $): Promise<void> {
@@ -79,10 +79,14 @@ async function readChesscom($: $) {
   }
   const user = v.chesscom.user
   try {
-    const res = await $.http.fetch(statsUrl(user), { method: 'GET', headers: HEADERS })
-    if (!res.ok) throw new Error(res.status === 429 ? 'limited' : 'unreachable')
-    const ratings = readRatings(res.text)
-    await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { user, ratings } } : x))
+    // One after the other, never both at once.
+    const stats = await $.http.fetch(statsUrl(user), { method: 'GET', headers: HEADERS })
+    if (!stats.ok) throw new Error(stats.status === 429 ? 'limited' : 'unreachable')
+    const ratings = readRatings(stats.text)
+    const answer = await $.http.fetch(gamesUrl(user), { method: 'GET', headers: HEADERS })
+    if (!answer.ok) throw new Error(answer.status === 429 ? 'limited' : 'unreachable')
+    const games = sortGames(readDailyGames(answer.text, user))
+    await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { user, ratings, games } } : x))
   } catch (err) {
     const note = err instanceof Error && err.message === 'limited' ? ('limited' as const) : ('unreachable' as const)
     await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { ...x.chesscom, note } } : x))
