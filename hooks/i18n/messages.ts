@@ -49,6 +49,9 @@ export type Messages = {
     chesscomRatings: (r: Ratings) => string
     chesscomNote: (note: ChesscomNote) => string
     chesscomDisconnected: string
+    chesscomYourMove: string
+    chesscomTheirMove: string
+    chesscomPlay: string
     /** The best run, this week's best when there is one, and the last runs' solves. */
     stormRuns: (best: number, week: number | undefined, last: string) => string
     /** Solves in a row so far. */

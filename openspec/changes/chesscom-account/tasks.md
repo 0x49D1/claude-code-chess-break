@@ -1,6 +1,6 @@
 # Tasks
 
-Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. Slice 2 (0.25.0): the daily games read after the stats (`gamesUrl`, `readDailyGames`, `sortGames`, `formatDeadline`) and listed in the section, up to 4 and `+N`; chess960 games are left out. The game view and the prompt-line count are left, below.
+Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. Slice 2 (0.25.0): the daily games read after the stats (`gamesUrl`, `readDailyGames`, `sortGames`, `formatDeadline`) and listed in the section, up to 4 and `+N`; chess960 games are left out. Slice 3 (0.26.0): the read-only game view (`shownChesscom` in `training/screen.ts`, Esc back). The prompt-line count and the isolation test are left, below.
 
 ## 1. Pure core
 
@@ -16,7 +16,7 @@ Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/che
 
 ## 2. Actions
 
-- [ ] 2.1 Write `hooks/app/chesscom.ts`:
+- [x] 2.1 Write `hooks/app/chesscom.ts`:
   - `connectChesscom($, name)`: refused when signed in to Lichess; checked with `playerUrl`; stored under `chesscomUser`;
   - `forgetChesscom($)`, `restoreChesscom($)`;
   - `refreshChesscom($)`: one request at a time, the `reading` guard, notes, the Lichess check (design.md, decisions 3–4);
@@ -30,11 +30,11 @@ Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/che
   - two refreshes at once send one request per address;
   - a 429 sets `limited` and keeps the last games;
   - an account present at refresh forgets the name and sets `disconnected`.
-- [ ] 2.2 Call `restoreChesscom` and `pollChesscom` at `session.start` in `hooks/register.ts`, and `void refreshChesscom($).catch(() => undefined)` in `openPane`. Verify: a test with a stored name sees the section after session start, and the timer is cancelled by `endAll`-style cleanup so the file doesn't fail for an open timer
+- [x] 2.2 Call `restoreChesscom` and `pollChesscom` at `session.start` in `hooks/register.ts`, and `void refreshChesscom($).catch(() => undefined)` in `openPane`. Verify: a test with a stored name sees the section after session start, and the timer is cancelled by `endAll`-style cleanup so the file doesn't fail for an open timer
 
 ## 3. Pane, prompt line, command
 
-- [ ] 3.1 Write `hooks/ui/chesscom.tsx`:
+- [x] 3.1 Write `hooks/ui/chesscom.tsx`:
   - `chesscomSection`: ratings row, up to 4 games, `+N`, notes;
   - `shownChesscom(v)`;
   - `chesscomGamePane`: read-only board, whose move, the two links, back.
@@ -46,7 +46,7 @@ Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/che
   - a later read that drops the game goes back by itself.
 - [ ] 3.2 Add the Chess.com count to `hintTail` (design.md, decision 7). Verify: a test of `hintTail` gives the puzzle line plus the count with two games awaiting, and the unchanged Lichess game line when a game is on
 - [x] 3.3 Add `chesscom <name>` and `chesscom off` to `hooks/commands.ts`, and to `usage`. Verify: command tests for the connected, unknown, unreachable, Lichess-signed-in and off answers
-- [ ] 3.4 Add every new text to `en`, `fr`, `ru` and `ka`. Verify: tsc is clean, and the languages test passes
+- [x] 3.4 Add every new text to `en`, `fr`, `ru` and `ka`. Verify: tsc is clean, and the languages test passes
 
 ## 4. Isolation and docs
 

@@ -252,7 +252,7 @@ export type View = {
   /** The About screen is open. */
   isAboutShown?: boolean
   /** The Chess.com username connected, and what was last read for it. */
-  chesscom?: { user: string; ratings?: Ratings; games?: DailyGame[]; note?: ChesscomNote }
+  chesscom?: { user: string; ratings?: Ratings; games?: DailyGame[]; note?: ChesscomNote; shownUrl?: string }
   /** Said once after a Lichess sign-in disconnected Chess.com. */
   chesscomNote?: 'disconnected'
   /** A Puzzle Storm run, while its screen is open. */
