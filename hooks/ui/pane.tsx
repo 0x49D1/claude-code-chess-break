@@ -23,13 +23,13 @@ import { learnLinks, readExplanation } from '../training/explain'
 import { awaiting } from '../training/game'
 import { todayOf } from '../training/daily'
 import { themeLines } from '../training/progress'
-import { screenOf } from '../training/screen'
+import { screenOf, shownChesscom } from '../training/screen'
 import { formatTime } from '../training/timing'
 import { board, glyphOf } from './board'
 import { gamePane } from './game'
 import { aboutPane } from './about'
 import { endgamesPane } from './endgames'
-import { chesscomSection } from './chesscom'
+import { chesscomGamePane, chesscomSection } from './chesscom'
 import { stormPane } from './storm'
 import { summaryPane } from './summary'
 import { openingsPane } from './openings'
@@ -83,7 +83,7 @@ function sidebar($: $, els: Elements[keyof Elements], v: View, t: Messages, now:
       ) : (
         <Button key="login" plain hotkey="l" onPress={() => void signIn($)}>{`🔑 ${t.pane.signIn}`}</Button>
       )}
-      {chesscomSection(els, v, t, now)}
+      {chesscomSection($, els, v, t, now)}
       <Text bold>{`⚔ ${t.game.newGame}`}</Text>
       <Box flexDirection="row" gap={1}>
         <Button key="play-stockfish" plain onPress={() => void openSetup($, 'ai')}>{'🤖 Stockfish'}</Button>
@@ -162,6 +162,8 @@ export const registerPane = (on: Parameters<Register>[0]) => {
 
     if (screen === 'setup' && v.setup) return setupPane($, els, v.setup, v, t)
     if (screen === 'liveGame' || screen === 'game') return gamePane($, els, v, t)
+    const daily = shownChesscom(v)
+    if (screen === 'chesscomGame' && daily) return chesscomGamePane($, els, daily, t, now)
     if (screen === 'progress') return progressPane($, els, v, t, now)
     if (screen === 'about') return aboutPane($, els, t)
     if (screen === 'openings') return openingsPane($, els, v, t)

@@ -86,9 +86,18 @@ async function readChesscom($: $) {
     const answer = await $.http.fetch(gamesUrl(user), { method: 'GET', headers: HEADERS })
     if (!answer.ok) throw new Error(answer.status === 429 ? 'limited' : 'unreachable')
     const games = sortGames(readDailyGames(answer.text, user))
-    await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { user, ratings, games } } : x))
+    await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { ...x.chesscom, user, ratings, games, note: undefined } } : x))
   } catch (err) {
     const note = err instanceof Error && err.message === 'limited' ? ('limited' as const) : ('unreachable' as const)
     await update($, view, x => (x.chesscom?.user === user ? { ...x, chesscom: { ...x.chesscom, note } } : x))
   }
+}
+
+/** A daily game's position in the pane, read-only. */
+export async function showChesscomGame($: $, url: string) {
+  await update($, view, v => (v.chesscom ? { ...v, chesscom: { ...v.chesscom, shownUrl: url } } : v))
+}
+
+export async function hideChesscomGame($: $) {
+  await update($, view, v => (v.chesscom ? { ...v, chesscom: { ...v.chesscom, shownUrl: undefined } } : v))
 }

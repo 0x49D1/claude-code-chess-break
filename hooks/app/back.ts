@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 
 import { screenOf } from '../training/screen'
 import { closeAbout } from './about'
+import { hideChesscomGame } from './chesscom'
 import { closeEndgames } from './endgames'
 import { closeOpenings } from './openings'
 import { cancelSignIn } from './account'
@@ -24,6 +25,7 @@ export async function stepBack($: $): Promise<boolean> {
     case 'setup': await update($, view, x => ({ ...x, setup: undefined, isConfirming: undefined })); return true
     case 'liveGame': return true
     case 'game': await backToPuzzles($); return true
+    case 'chesscomGame': await hideChesscomGame($); return true
     case 'progress': await closeProgress($); return true
     case 'about': await closeAbout($); return true
     case 'openings': await closeOpenings($); return true

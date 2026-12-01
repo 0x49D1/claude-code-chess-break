@@ -17,6 +17,9 @@ What each version added. The pane shows the latest ones under ℹ About.
 
 
 
+## 0.26.0 (2026-12-01)
+
+- ♟ Press a Chess.com daily game in the sidebar to see its position from your side, with links to play it on Chess.com and analyse it on Lichess. ← Back or Esc returns to the puzzle, and a game that ends goes away by itself.
 ## 0.25.0 (2026-11-30)
 
 - ♟ Your Chess.com daily games in the sidebar, under its ratings: your move first (👉), with the time left to move, then the ones waiting on your opponent (⏳).

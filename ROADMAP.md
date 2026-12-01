@@ -7,7 +7,7 @@ The agreed feature list, in order. A daily run ships one version: code review an
 - [ ] **Puzzles from my own games:** the mistakes the game review finds become puzzles that come back like missed puzzles.
   - [x] Slice 1, 0.9.0: the review's costliest moves come back as one-move puzzles, through the review queue.
   - [x] Slice 2, 0.11.0: the **Puzzles from my games** setting, on by default. Correspondence games were already covered: a finished one gets the same review.
-  - [ ] Left, both waiting: Chess.com games (after the `chesscom-account` change shows them: its first slice, the username and ratings, is in 0.24.0, and the daily games listed in 0.25.0; a game's position in the pane comes next); a longer line where the engine's is forced (Lichess's analysis doesn't say which lines are).
+  - [ ] Left, both waiting: Chess.com games (after the `chesscom-account` change shows them: its first slice, the username and ratings, is in 0.24.0, the daily games listed in 0.25.0, and a game's position in the pane in 0.26.0); a longer line where the engine's is forced (Lichess's analysis doesn't say which lines are).
 - [x] **Opening trainer:** pick a few openings; it quizzes the next move, and misses come back until learned.
   - [x] Slice 1, 0.12.0: eight built-in main lines, picked from 📖 Openings or `/chess-break opening <name>`, played as puzzles; a miss comes back through the review queue.
   - [x] Slice 2, 0.13.0: a set marked with ☑, drilled in turn (▶ Drill my set, `/chess-break opening next`); Explain asks about an opening's plans.

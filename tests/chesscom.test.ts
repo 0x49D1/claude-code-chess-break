@@ -112,3 +112,30 @@ test('one account at a time: refused while signed in to Lichess; a sign-in since
   expect(toChesscom(calls)).toEqual([])
   await ui.unmount()
 })
+
+test('a daily game opens read-only from the person\'s side; back, or the game ending, returns to the puzzle', async ($, on) => {
+  mock.store(on)
+  const clock = mock.clock(on)
+  const answers = known('anna')
+  lichess(on, answers)
+  const ui = await mount($)
+  await $.command.run(command('chesscom anna'))
+  await $.command.run(command(''))
+  await ui.press({ key: 'chesscom-https://www.chess.com/game/daily/1' })
+  expect(await ui.find({ text: '♟ Chess.com · 👉 carl · 3d 2h' })).toBeDefined()
+  expect(await ui.find({ text: 'Your move: play it on Chess.com.' })).toBeDefined()
+  expect((await ui.findAll({ type: 'Link' })).map(l => l.props.href)).toContain('https://www.chess.com/game/daily/1')
+  // No move field: the game is played on Chess.com.
+  expect(await ui.find({ type: 'Input' })).toBeUndefined()
+  await ui.press({ key: 'chesscom-back-top' })
+  expect(await ui.find({ key: 'chesscom-back' })).toBeUndefined()
+  expect(await ui.find({ type: 'Input' })).toBeDefined()
+  // Shown again, then over on Chess.com: the next read drops it, and the pane goes back by itself.
+  await ui.press({ key: 'chesscom-https://www.chess.com/game/daily/2' })
+  expect(await ui.find({ key: 'chesscom-back' })).toBeDefined()
+  answers['/player/anna/games'] = { status: 200, text: '{"games":[]}' }
+  await clock.advance(5 * 60_000)
+  expect(await ui.find({ key: 'chesscom-back' })).toBeUndefined()
+  await $.command.run(command('chesscom off'))
+  await ui.unmount()
+})
