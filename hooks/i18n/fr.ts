@@ -93,6 +93,7 @@ export const fr: Messages = {
     chesscomYourMove: 'À toi de jouer : joue sur Chess.com.',
     chesscomTheirMove: 'En attente du coup de ton adversaire.',
     chesscomPlay: 'Jouer sur Chess.com',
+    chesscomAwaiting: count => `Chess.com : à toi ×${count}`,
     stormRuns: (best, week, last) => `Storm : record ${best}${week === undefined ? '' : ` · cette semaine ${week}`} · dernières séries ${last}`,
     stormCombo: combo => `${combo} d’affilée`,
     stormGained: seconds => `+${seconds} s`,

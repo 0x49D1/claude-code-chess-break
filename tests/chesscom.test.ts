@@ -2,6 +2,11 @@ import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 
 import { formatDeadline, gamesUrl, playerUrl, readDailyGames, readRatings, sortGames, statsUrl } from '../hooks/chesscom/player'
+import { INITIAL_VIEW } from '../hooks/app/state'
+import { offlinePuzzle } from '../hooks/offline'
+import { start } from '../hooks/training/attempt'
+import { hintTail } from '../hooks/ui/hint'
+import type { View } from '../types'
 import { PANE, command, lichess, signedIn } from './fixtures/fake'
 
 /** Chess.com's stats as it answers them: some kinds left out, tactics with its highest only. */
@@ -136,6 +141,36 @@ test('a daily game opens read-only from the person\'s side; back, or the game en
   answers['/player/anna/games'] = { status: 200, text: '{"games":[]}' }
   await clock.advance(5 * 60_000)
   expect(await ui.find({ key: 'chesscom-back' })).toBeUndefined()
+  await $.command.run(command('chesscom off'))
+  await ui.unmount()
+})
+
+test('the line under the prompt: Chess.com games on your move counted at the end; a Lichess seek or account leaves it as it was', () => {
+  const games = readDailyGames(GAMES, 'anna')
+  const daily: View = { ...INITIAL_VIEW, chesscom: { user: 'anna', games: [...games, { ...games[0]!, url: 'x', isMyTurn: false }] } }
+  expect(hintTail(daily)).toBe('♟ Chess.com: your move ×2')
+  const attempt = start(offlinePuzzle('mix', [], () => 0), false)
+  expect(hintTail({ ...daily, attempt })).toMatch(/ · \/chess-break <move> or open · ♟ Chess.com: your move ×2$/)
+  expect(hintTail({ ...INITIAL_VIEW, attempt })).not.toMatch(/Chess.com/)
+  const seeking = { kind: 'seek', clock: '10+0', rated: false } as const
+  expect(hintTail({ ...daily, seeking })).toBe(hintTail({ ...INITIAL_VIEW, seeking }))
+  expect(hintTail({ ...daily, account: { username: 'magnus' } })).toBeUndefined()
+})
+
+test('Chess.com down: only its section says so; the puzzle pane works as with no name', async ($, on) => {
+  mock.store(on)
+  const clock = mock.clock(on)
+  const answers = known('anna')
+  lichess(on, answers)
+  const ui = await mount($)
+  await $.command.run(command('chesscom anna'))
+  answers['/player/anna/stats'] = { status: 503, text: '' }
+  answers['/player/anna/games'] = { status: 503, text: '' }
+  await clock.advance(5 * 60_000)
+  await $.command.run(command(''))
+  expect(await ui.find({ text: 'Chess.com can’t be reached: the last ratings stay.' })).toBeDefined()
+  expect(await ui.find({ type: 'Input' })).toBeDefined()
+  expect(await ui.find({ key: 'hint' })).toBeDefined()
   await $.command.run(command('chesscom off'))
   await ui.unmount()
 })
