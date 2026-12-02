@@ -24,10 +24,14 @@ export function hintTail(v: View): string | undefined {
     ].join(' · ')
   }
   if (v.seeking) return `⏳ ${t.game.searching(v.seeking.clock, v.seeking.rated)}`
+  // Chess.com daily games on the person's move, after the rest: hidden while signed in to Lichess.
+  const daily = v.chesscom && !v.account ? (v.chesscom.games ?? []).filter(x => x.isMyTurn).length : 0
+  const dailyPart = daily ? [`♟ ${t.pane.chesscomAwaiting(daily)}`] : []
   const a = v.attempt
   if (!a || a.status !== 'playing') {
     const waiting = awaiting(v.games ?? []).filter(x => x.isCorrespondence).length
-    return waiting ? `⚔ ${t.game.awaitingCount(waiting)}` : undefined
+    const parts = [...(waiting ? [`⚔ ${t.game.awaitingCount(waiting)}`] : []), ...dailyPart]
+    return parts.length ? parts.join(' · ') : undefined
   }
   const last = a.played.at(-1) ?? a.puzzle.lastMove?.san
   return [
@@ -36,6 +40,7 @@ export function hintTail(v: View): string | undefined {
     ...(last ? [`⏮ ${last}`] : []),
     ...(v.progress.streak ? [`🔥 ${v.progress.streak}`] : []),
     t.pane.statusHint,
+    ...dailyPart,
   ].join(' · ')
 }
 

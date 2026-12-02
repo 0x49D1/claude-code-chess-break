@@ -50,7 +50,7 @@ Pick one with `/chess-break source …` or in `/config`. When Lichess or Chess.c
 ## Chess.com account (optional)
 
 - `/chess-break chesscom <name>` connects your public Chess.com username. Chess.com checks the name first. No password or token is asked for: Chess.com's public API is read-only.
-- The sidebar then shows your current rapid, blitz, bullet and daily ratings, the ones Chess.com has, and your best tactics rating. Under them come your daily games, your move first (👉, in bold) with the time left to move, then the ones waiting on your opponent (⏳). The first 4 are listed, with +N for the rest. All of it is read when the pane opens and every 5 minutes. Press a game to see its position from your side, with links to play it on Chess.com and analyse it on Lichess. ← Back or Esc returns to the puzzle. Moves are made on Chess.com.
+- The sidebar then shows your current rapid, blitz, bullet and daily ratings, the ones Chess.com has, and your best tactics rating. Under them come your daily games, your move first (👉, in bold) with the time left to move, then the ones waiting on your opponent (⏳). The first 4 are listed, with +N for the rest. All of it is read when the pane opens and every 5 minutes. Press a game to see its position from your side, with links to play it on Chess.com and analyse it on Lichess. ← Back or Esc returns to the puzzle. While the pane is hidden, the line under the prompt ends with the number of games on your move (`♟ Chess.com: your move ×2`). Moves are made on Chess.com.
 - One account at a time: connecting Chess.com while signed in to Lichess is refused, and a Lichess sign-in disconnects Chess.com.
 - `/chess-break chesscom off` forgets the name. Chess.com puzzles work either way.
 

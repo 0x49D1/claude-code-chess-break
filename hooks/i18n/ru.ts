@@ -102,6 +102,7 @@ export const ru: Messages = {
     chesscomYourMove: 'Твой ход: сделай его на Chess.com.',
     chesscomTheirMove: 'Ждём хода соперника.',
     chesscomPlay: 'Играть на Chess.com',
+    chesscomAwaiting: count => `Chess.com: твой ход ×${count}`,
     stormRuns: (best, week, last) => `Шторм: рекорд ${best}${week === undefined ? '' : ` · на этой неделе ${week}`} · последние ${last}`,
     stormCombo: combo => `${combo} подряд`,
     stormGained: seconds => `+${seconds} с`,

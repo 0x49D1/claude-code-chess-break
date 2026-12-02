@@ -52,6 +52,8 @@ export type Messages = {
     chesscomYourMove: string
     chesscomTheirMove: string
     chesscomPlay: string
+    /** Chess.com daily games on the person's move, for the line under the prompt. */
+    chesscomAwaiting: (count: number) => string
     /** The best run, this week's best when there is one, and the last runs' solves. */
     stormRuns: (best: number, week: number | undefined, last: string) => string
     /** Solves in a row so far. */

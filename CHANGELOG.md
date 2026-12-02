@@ -17,6 +17,9 @@ What each version added. The pane shows the latest ones under ℹ About.
 
 
 
+## 0.27.0 (2026-12-02)
+
+- ♟ While the pane is hidden, the line under the prompt ends with the number of Chess.com daily games on your move. A Lichess game, a seek or a sign-in leaves the line as it was.
 ## 0.26.0 (2026-12-01)
 
 - ♟ Press a Chess.com daily game in the sidebar to see its position from your side, with links to play it on Chess.com and analyse it on Lichess. ← Back or Esc returns to the puzzle, and a game that ends goes away by itself.

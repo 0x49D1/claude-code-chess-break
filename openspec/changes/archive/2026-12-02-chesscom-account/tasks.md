@@ -1,6 +1,6 @@
 # Tasks
 
-Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. Slice 2 (0.25.0): the daily games read after the stats (`gamesUrl`, `readDailyGames`, `sortGames`, `formatDeadline`) and listed in the section, up to 4 and `+N`; chess960 games are left out. Slice 3 (0.26.0): the read-only game view (`shownChesscom` in `training/screen.ts`, Esc back). The prompt-line count and the isolation test are left, below.
+Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/chesscom/player.ts` has `playerUrl`, `statsUrl` and `readRatings`; `hooks/app/chesscom.ts` reads the stats only; `hooks/ui/chesscom.tsx` has the section's name and ratings row. Tests are in `tests/chesscom.test.ts`. Slice 2 (0.25.0): the daily games read after the stats (`gamesUrl`, `readDailyGames`, `sortGames`, `formatDeadline`) and listed in the section, up to 4 and `+N`; chess960 games are left out. Slice 3 (0.26.0): the read-only game view (`shownChesscom` in `training/screen.ts`, Esc back). Slice 4 (0.27.0): the prompt-line count and the isolation test. Every task is done but 5.2, the live try in a second Claude Code: it uses the person's login and the network, so it waits for their go-ahead.
 
 ## 1. Pure core
 
@@ -44,17 +44,17 @@ Slice 1 (0.24.0): the username, the one-account rule and the ratings. `hooks/che
   - opening a game shows its FEN's pieces from the player's side, with the links and no move field;
   - back shows the same puzzle with its moves;
   - a later read that drops the game goes back by itself.
-- [ ] 3.2 Add the Chess.com count to `hintTail` (design.md, decision 7). Verify: a test of `hintTail` gives the puzzle line plus the count with two games awaiting, and the unchanged Lichess game line when a game is on
+- [x] 3.2 Add the Chess.com count to `hintTail` (design.md, decision 7). Verify: a test of `hintTail` gives the puzzle line plus the count with two games awaiting, and the unchanged Lichess game line when a game is on
 - [x] 3.3 Add `chesscom <name>` and `chesscom off` to `hooks/commands.ts`, and to `usage`. Verify: command tests for the connected, unknown, unreachable, Lichess-signed-in and off answers
 - [x] 3.4 Add every new text to `en`, `fr`, `ru` and `ka`. Verify: tsc is clean, and the languages test passes
 
 ## 4. Isolation and docs
 
-- [ ] 4.1 Check the files that must not change: `git diff --stat <the commit this change starts from> -- hooks/lichess hooks/app/game.ts hooks/app/account.ts hooks/ui/game.tsx tests/play.test.ts tests/account.test.ts tests/game.test.ts` shows nothing, and no existing test file is edited
-- [ ] 4.2 Add an isolation test: with a username connected and every Chess.com fetch failing, a Lichess game's pane and prompt line are the same as with no username, and nothing is thrown. Verify: the test passes
-- [ ] 4.3 README: a "Chess.com" part covering connecting, what's shown, one account at a time, read-only (moves are made on Chess.com), and the `chesscom` rows in the command table. Verify: the README has them, and `claude plugin validate .` passes
+- [x] 4.1 Check the files that must not change: `git diff --stat <the commit this change starts from> -- hooks/lichess hooks/app/game.ts hooks/app/account.ts hooks/ui/game.tsx tests/play.test.ts tests/account.test.ts tests/game.test.ts` shows nothing, and no existing test file is edited
+- [x] 4.2 Add an isolation test: with a username connected and every Chess.com fetch failing, a Lichess game's pane and prompt line are the same as with no username, and nothing is thrown. Verify: the test passes
+- [x] 4.3 README: a "Chess.com" part covering connecting, what's shown, one account at a time, read-only (moves are made on Chess.com), and the `chesscom` rows in the command table. Verify: the README has them, and `claude plugin validate .` passes
 
 ## 5. Done
 
-- [ ] 5.1 Run the three checks from AGENTS.md. Verify: `npx -p typescript tsc --noEmit -p .` is clean, `claude plugin test .` passes, and `claude plugin validate .` passes
+- [x] 5.1 Run the three checks from AGENTS.md. Verify: `npx -p typescript tsc --noEmit -p .` is clean, `claude plugin test .` passes, and `claude plugin validate .` passes
 - [ ] 5.2 Try it for real in a second Claude Code in tmux (ask first: it uses the network), with a public Chess.com name that has daily games. Verify: the section, a game's position and the prompt-line count look as the specs say; correct anything that doesn't

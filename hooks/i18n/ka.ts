@@ -87,6 +87,7 @@ export const ka: Messages = {
     chesscomYourMove: 'შენი სვლაა: ითამაშე Chess.com-ზე.',
     chesscomTheirMove: 'ველოდებით მეტოქის სვლას.',
     chesscomPlay: 'თამაში Chess.com-ზე',
+    chesscomAwaiting: count => `Chess.com: შენი სვლა ×${count}`,
     stormRuns: (best, week, last) => `შტორმი: რეკორდი ${best}${week === undefined ? '' : ` · ამ კვირას ${week}`} · ბოლო ${last}`,
     stormCombo: combo => `${combo} ზედიზედ`,
     stormGained: seconds => `+${seconds} წმ`,
